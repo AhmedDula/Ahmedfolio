@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ahmed Adel — Portfolio
 
-## Getting Started
+Personal portfolio of Ahmed Adel, a full-stack developer and designer based in
+Egypt. It presents selected projects, services, and a contact form, with
+scroll-driven animation throughout.
 
-First, run the development server:
+**Live:** https://ahmedadel.is-a.dev
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + React + TypeScript
+- Tailwind CSS v4
+- GSAP (`@gsap/react`) for animation, Lenis for smooth scrolling
+- Resend for the contact form email
+- Vercel Speed Insights
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable         | Required | Purpose                                                                 |
+| ---------------- | -------- | ----------------------------------------------------------------------- |
+| `SITE_URL`       | Yes      | Canonical site URL, used for metadata, Open Graph, robots, and sitemap. The app throws on boot if it is missing. |
+| `RESEND_API_KEY` | Yes      | API key for sending contact form messages through Resend.               |
 
-## Learn More
+For local development, `SITE_URL=http://localhost:3000` works.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Script          | What it does               |
+| --------------- | -------------------------- |
+| `npm run dev`   | Start the dev server       |
+| `npm run build` | Production build           |
+| `npm run start` | Serve the production build |
+| `npm run lint`  | Run ESLint                 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+app/
+  layout.tsx          Root layout, SEO metadata, JSON-LD
+  robots.ts           robots.txt route
+  sitemap.ts          sitemap.xml route (includes project pages)
+  (site)/
+    page.tsx          Home page
+    about/            About page
+    contacts/         Contact page
+    projects/         Project list and per-project pages ([slug])
+    data/projects.js  Project entries shown across the site
+    actions/          Server actions (contact form email)
+    _components/      Page sections and navigation
+public/               Images and static assets
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project content lives in `app/(site)/data/projects.js` — add an entry there
+and it appears in the project list, gets its own `/projects/<slug>` page, and
+is included in the sitemap automatically.
