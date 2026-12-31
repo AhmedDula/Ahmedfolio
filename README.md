@@ -41,6 +41,11 @@ For local development, `SITE_URL=http://localhost:3000` works.
 | `npm run build` | Production build           |
 | `npm run start` | Serve the production build |
 | `npm run lint`  | Run ESLint                 |
+| `npm test`      | Run projects data tests    |
+
+The tests check the project entries in `app/(site)/data/projects.js`: unique
+url-safe slugs, the fields each project page renders, and that every project
+image exists in `public/`. Run them after adding or editing a project.
 
 ## Structure
 
@@ -58,6 +63,7 @@ app/
     actions/          Server actions (contact form email)
     _components/      Page sections and navigation
 public/               Images and static assets
+tests/                Projects data tests (node:test)
 ```
 
 Project content lives in `app/(site)/data/projects.js` — add an entry there
